@@ -41,6 +41,14 @@ public class ConfigListWidget extends ContainerObjectSelectionList<ConfigListWid
     // the fuck? apparently @Nullable String[] means a non-null array containing nullable string
     public String @Nullable [] splitFilter = null;
 
+    public int getY() {
+        return y0;
+    }
+
+    public int getBottom() {
+        return y1;
+    }
+
     public ConfigListWidget(ConfigScreen owner, Minecraft client, int width, int height, int top, int bottom, int itemHeight, @Nullable Runnable diskWriter) {
         super(client, width, height, top, bottom, itemHeight - 4);
 
@@ -183,6 +191,10 @@ public class ConfigListWidget extends ContainerObjectSelectionList<ConfigListWid
             this.list = list;
             this.index = index;
             return init();
+        }
+
+        public int index() {
+            return index;
         }
 
         public int init() {

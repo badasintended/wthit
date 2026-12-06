@@ -6,14 +6,11 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.Lists;
 import com.mojang.blaze3d.vertex.PoseStack;
 import mcp.mobius.waila.gui.widget.ConfigListWidget;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -45,6 +42,8 @@ public abstract class ConfigValue<T, C extends ConfigValue<T, C>> extends Config
 
     private T value;
     private int x;
+    private int y;
+    private int height;
 
     public ConfigValue(String translationKey, T value, @Nullable T defaultValue, Consumer<T> save) {
         this.translationKey = translationKey;
@@ -80,34 +79,24 @@ public abstract class ConfigValue<T, C extends ConfigValue<T, C>> extends Config
 
         drawValue(matrices, w, height, rowLeft, rowTop, mouseX, mouseY, hovered, deltaTime);
         this.x = rowLeft;
+        this.y = rowTop;
+        this.height = height;
     }
 
-    @Override
-    public void renderTooltip(Screen screen, PoseStack matrices, int mouseX, int mouseY, float delta) {
-        for (var child : children()) {
-            if (child instanceof AbstractWidget widget) {
-                var x1 = widget.x - 2;
-                var y1 = widget.y;
-                var x2 = widget.x + widget.getWidth() + 4;
-                var y2 = widget.y + widget.getHeight() + 4;
-                if (x1 <= mouseX && mouseX <= x2 && y1 <= mouseY && mouseY <= y2) return;
-            }
-        }
-
+    public void fillTooltip(List<FormattedCharSequence> tooltip, int maxWidth) {
         var desc = getDescription();
         if (id != null || desc != null || (isDisabled() && disabledReason != null)) {
             var title = getTitle().getString();
-            List<FormattedCharSequence> tooltip = Lists.newArrayList(Component.literal(title).getVisualOrderText());
+            tooltip.add(Component.literal(title).getVisualOrderText());
             if (desc != null) {
-                tooltip.addAll(client.font.split(desc, 250));
+                tooltip.addAll(client.font.split(desc, maxWidth));
             }
             if (isDisabled() && disabledReason != null) {
-                tooltip.addAll(client.font.split(Component.translatable(disabledReason).withStyle(ChatFormatting.RED), 250));
+                tooltip.addAll(client.font.split(Component.translatable(disabledReason).withStyle(ChatFormatting.RED), maxWidth));
             }
             if (id != null) {
                 tooltip.add(Component.literal(id).withStyle(ChatFormatting.DARK_GRAY).getVisualOrderText());
             }
-            screen.renderTooltip(matrices, tooltip, mouseX, mouseY);
         }
     }
 
@@ -167,6 +156,14 @@ public abstract class ConfigValue<T, C extends ConfigValue<T, C>> extends Config
 
     public int getX() {
         return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public int getHeight() {
+        return height;
     }
 
     public final @NotNull T getValue() {
