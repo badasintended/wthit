@@ -238,7 +238,6 @@ public class WailaConfig implements IWailaConfig {
         private final Color color = new Color();
 
         private @T(Tl.Config.OVERLAY_SCALE) float scale = 1.0F;
-        private @T(Tl.Config.OVERLAY_FPS) int fps = 30;
 
         @Override
         public Position getPosition() {
@@ -257,14 +256,6 @@ public class WailaConfig implements IWailaConfig {
         @Override
         public Color getColor() {
             return color;
-        }
-
-        public int getFps() {
-            return fps;
-        }
-
-        public void setFps(int fps) {
-            this.fps = fps;
         }
 
         public static class Position implements IWailaConfig.Overlay.Position, Nested {
