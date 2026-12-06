@@ -193,11 +193,6 @@
   "config.waila.tts_desc"                                      : "Read out block and entity names with the system's text to speech processor",
 
   "config.waila.overlay"                                       : "Overlay",
-
-  "config.waila.overlay_fps"                                   : "Overlay FPS",
-  "config.waila.overlay_fps_desc"                              : "Lowering the overlay FPS might improve the overall game FPS\nSet to 0 to unlock",
-  "config.waila.overlay_fps.disabled_reason"                   : "This option is currently disabled because it caused a rendering issue",
-
   "config.waila.overlay_placement"                             : "Placement",
   "config.waila.overlay_anchor"                                : "Anchor",
   "config.waila.overlay_align"                                 : "Alignment",

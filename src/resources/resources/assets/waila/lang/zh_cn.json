@@ -194,11 +194,6 @@
 
   "config.waila.overlay"                                       : "叠加层",
 
-  "config.waila.overlay_fps"                                   : "叠加FPS",
-  "config.waila.overlay_fps_desc"                              : "降低叠加FPS可能会提高整个游戏的FPS\n设置为0以解锁",
-  "config.waila.overlay_fps.disabled_reason"                   : "此选项当前被禁用，因为它导致了渲染问题",
-
-
   "config.waila.overlay_anchor"                                : "锚点",
   "config.waila.overlay_align"                                 : "对齐",
   "config.waila.overlay_offset"                                : "偏移",

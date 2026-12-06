@@ -193,11 +193,6 @@
   "config.waila.tts_desc"                                      : "Читает названия блоков и существ используя синтез речи",
 
   "config.waila.overlay"                                       : "Наложение",
-
-  "config.waila.overlay_fps"                                   : "Лимит FPS для подсказки",
-  "config.waila.overlay_fps_desc"                              : "Снижает частоту отрисовки подсказки для общего увеличения FPS\nУстановите 0 чтобы снять лимит",
-  "config.waila.overlay_fps.disabled_reason"                   : "Сейчас этот параметр принудительно выключен так как вызывает ошибки рендеринга",
-
   "config.waila.overlay_placement"                             : "Положение",
   "config.waila.overlay_anchor"                                : "привязка",
   "config.waila.overlay_align"                                 : "выравнивание",
