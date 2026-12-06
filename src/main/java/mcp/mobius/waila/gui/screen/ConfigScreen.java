@@ -1,6 +1,8 @@
 package mcp.mobius.waila.gui.screen;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import mcp.mobius.waila.buildconst.Tl;
@@ -14,7 +16,9 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import org.jetbrains.annotations.UnknownNullability;
+import org.joml.Vector2i;
 import org.jspecify.annotations.Nullable;
 
 import static mcp.mobius.waila.util.DisplayUtil.createButton;
@@ -32,6 +36,8 @@ public abstract class ConfigScreen extends YesIAmSureTheClientInstanceIsPresentB
     @SuppressWarnings("unchecked")
     private final List<GuiEventListener> children = (List<GuiEventListener>) children();
     protected @UnknownNullability ConfigListWidget options;
+
+    private final List<FormattedCharSequence> tooltip = new ArrayList<>();
 
     protected boolean cancelled;
 
@@ -102,13 +108,21 @@ public abstract class ConfigScreen extends YesIAmSureTheClientInstanceIsPresentB
         options.extractRenderState(ctx);
         renderForeground(ctx, options.getRowLeft(), options.getRowWidth(), mouseX, mouseY, ctx.partialTicks());
 
-        if (mouseY < 32 || mouseY > height - 32) return;
-
-        options.getChildAt(mouseX, mouseY).ifPresent(element -> {
-            if (element instanceof ConfigValue<?, ?> value) {
-                value.renderTooltip(ctx, mouseX, mouseY);
+        var hovered = options.getChildAt(mouseX, mouseY).orElse(null);
+        if (hovered instanceof ConfigValue<?, ?> value) {
+            tooltip.clear();
+            var x = options.getRowRight() + 5;
+            if (width <= x + 200) {
+                value.fillTooltip(tooltip, 250);
+                ctx.setTooltipForNextFrame(tooltip, mouseX, mouseY);
+            } else {
+                value.fillTooltip(tooltip, Math.min(250, width - x - 10));
+                var y = (value.getY() + value.getHeight() / 2) - (tooltip.size() * font.lineHeight / 2);
+                y = Math.max(y, options.getY() + 5);
+                y = Math.min(y, options.getBottom() - 5 - (tooltip.size() * font.lineHeight));
+                ctx.setTooltipForNextFrame(font, tooltip, Optional.empty(), (_, _, xo, yo, _, _) -> new Vector2i(xo, yo), x, y, false, null);
             }
-        });
+        }
     }
 
     @Override
