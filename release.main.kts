@@ -182,11 +182,10 @@ shell {
         export("MODRINTH_TOKEN" to Env.MODRINTH_TOKEN)
         export("MAVEN_USERNAME" to Env.MAVEN_USERNAME)
         export("MAVEN_PASSWORD" to Env.MAVEN_PASSWORD)
-        export("JAVA_HOME" to System.getenv("JAVA_${release.java}_HOME")!!)
 
-        exec("./gradlew clean")
-        exec("./gradlew build publish publishMods")
-        exec("./gradlew --stop")
+        exec("javam ${release.java} ./gradlew clean")
+        exec("javam ${release.java} ./gradlew build publish publishMods")
+        exec("javam ${release.java} ./gradlew --stop")
 
         val releaseName = "[${release.minecraft}] ${release.version}"
         println("Creating release $releaseName")
