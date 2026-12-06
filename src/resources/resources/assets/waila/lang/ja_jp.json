@@ -194,11 +194,6 @@
 
   "config.waila.overlay"                                       : "オーバーレイ",
 
-  "config.waila.overlay_fps"                                   : "オーバーレイのFPS",
-  "config.waila.overlay_fps_desc"                              : "オーバーレイのFPSを下げれば、ゲーム全体のFPSが向上することがある\nロックを解除するには 0 を設定する",
-  "config.waila.overlay_fps.disabled_reason"                   : "このオプションはレンダリングの問題を引き起こしたため、現在無効になっています。",
-
-
   "config.waila.overlay_anchor"                                : "アンカー",
   "config.waila.overlay_align"                                 : "配置",
   "config.waila.overlay_offset"                                : "オフセット",

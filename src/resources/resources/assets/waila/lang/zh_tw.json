@@ -194,11 +194,6 @@
 
   "config.waila.overlay"                                       : "提示框",
 
-
-
-
-
-
   "config.waila.overlay_anchor"                                : "錨點",
   "config.waila.overlay_align"                                 : "對齊",
   "config.waila.overlay_offset"                                : "偏移量",
