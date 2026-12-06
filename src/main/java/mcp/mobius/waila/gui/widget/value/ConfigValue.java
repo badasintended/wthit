@@ -6,14 +6,11 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.Lists;
 import mcp.mobius.waila.gui.widget.ConfigListWidget;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -83,31 +80,20 @@ public abstract class ConfigValue<T, C extends ConfigValue<T, C>> extends Config
         this.x = rowLeft;
     }
 
-    public void renderTooltip(GuiGraphicsExtractor ctx, int mouseX, int mouseY) {
-        for (var child : children()) {
-            if (child instanceof AbstractWidget widget) {
-                var x1 = widget.getX() - 2;
-                var y1 = widget.getY();
-                var x2 = widget.getX() + widget.getWidth() + 4;
-                var y2 = widget.getY() + widget.getHeight() + 4;
-                if (x1 <= mouseX && mouseX <= x2 && y1 <= mouseY && mouseY <= y2) return;
-            }
-        }
-
+    public void fillTooltip(List<FormattedCharSequence> tooltip, int maxWidth) {
         var desc = getDescription();
         if (id != null || desc != null || (isDisabled() && disabledReason != null)) {
             var title = getTitle().getString();
-            List<FormattedCharSequence> tooltip = Lists.newArrayList(Component.literal(title).getVisualOrderText());
+            tooltip.add(Component.literal(title).getVisualOrderText());
             if (desc != null) {
-                tooltip.addAll(client.font.split(desc, 250));
+                tooltip.addAll(client.font.split(desc, maxWidth));
             }
             if (isDisabled() && disabledReason != null) {
-                tooltip.addAll(client.font.split(Component.translatable(disabledReason).withStyle(ChatFormatting.RED), 250));
+                tooltip.addAll(client.font.split(Component.translatable(disabledReason).withStyle(ChatFormatting.RED), maxWidth));
             }
             if (id != null) {
                 tooltip.add(Component.literal(id).withStyle(ChatFormatting.DARK_GRAY).getVisualOrderText());
             }
-            ctx.setTooltipForNextFrame(client.font, tooltip, mouseX, mouseY);
         }
     }
 
