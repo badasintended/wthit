@@ -46,6 +46,15 @@ public class FabricWaila extends Waila implements ModInitializer {
 
         // Validate that the stub works.
         FabricFluidData.of().add(FluidVariant.blank(), 1000, 1000);
+
+        try {
+            // Workaround for class loading deadlock
+            // https://github.com/FabricMC/fabric-api/pull/5726
+            Class.forName("net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage");
+            Class.forName("net.fabricmc.fabric.api.transfer.v1.fluid.CauldronFluidContent");
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }
