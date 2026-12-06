@@ -192,11 +192,6 @@
 
   "config.waila.overlay"                                       : "오버레이",
 
-
-
-
-
-
   "config.waila.overlay_anchor"                                : "고정",
   "config.waila.overlay_align"                                 : "정렬",
   "config.waila.overlay_offset"                                : "오프셋",

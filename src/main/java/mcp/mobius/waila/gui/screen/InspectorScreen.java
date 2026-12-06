@@ -154,12 +154,7 @@ public class InspectorScreen extends YesIAmSureTheClientInstanceIsPresentByTheTi
             return true;
         }
 
-        @Override
-        public int getFps() {
-            return 0;
-        }
-
-        @Override
+		@Override
         public float getScale() {
             return 1;
         }

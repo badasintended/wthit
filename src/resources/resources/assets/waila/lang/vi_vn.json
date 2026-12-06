@@ -191,11 +191,6 @@
   "config.waila.tts_desc"                                      : "Đọc tên khối và sinh vật với bộ xử lý văn bản thành giọng nói của hệ thống",
 
   "config.waila.overlay"                                       : "Hiển Thị Tổng Quan",
-
-  "config.waila.overlay_fps"                                   : "FPS Hiển Thị Tổng Quan",
-  "config.waila.overlay_fps_desc"                              : "Giảm FPS của hiển thị tổng quan có thể cải thiện FPS tổng thể của trò chơi\nThiết lập thành 0 để mở khóa",
-  "config.waila.overlay_fps.disabled_reason"                   : "Tùy chọn này hiện đang bị vô hiệu hóa do nó gây ra vấn đề về hiển thị",
-
   "config.waila.overlay_placement"                             : "Placement",
   "config.waila.overlay_anchor"                                : "Neo",
   "config.waila.overlay_align"                                 : "Căn",

@@ -218,12 +218,7 @@ class ThemeEditorScreen extends ConfigScreen {
             return false;
         }
 
-        @Override
-        public int getFps() {
-            return 0;
-        }
-
-        @Override
+		@Override
         public float getScale() {
             return 2.0f;
         }

@@ -191,11 +191,6 @@
   "config.waila.tts_desc"                                      : "Läs upp namnet på block och entiteter med systemets text-till-tal-motor",
 
   "config.waila.overlay"                                       : "Överlägg",
-
-
-
-
-
   "config.waila.overlay_placement"                             : "Placement",
   "config.waila.overlay_anchor"                                : "Ankare",
   "config.waila.overlay_align"                                 : "Justering",
