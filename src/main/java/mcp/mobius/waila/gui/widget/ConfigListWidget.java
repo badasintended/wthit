@@ -242,6 +242,10 @@ public class ConfigListWidget extends ContainerObjectSelectionList<ConfigListWid
             return init();
         }
 
+        public int index() {
+            return index;
+        }
+
         public int init() {
             return 1;
         }
