@@ -1,6 +1,6 @@
 package mcp.mobius.waila.gui.hud;
 
-import java.awt.*;
+import java.awt.Rectangle;
 import java.util.Iterator;
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
@@ -8,7 +8,6 @@ import java.util.function.Supplier;
 
 import com.google.common.base.Preconditions;
 import com.google.common.base.Suppliers;
-import com.mojang.blaze3d.pipeline.MainTarget;
 import mcp.mobius.waila.Waila;
 import mcp.mobius.waila.WailaClient;
 import mcp.mobius.waila.access.ClientAccessor;
@@ -50,10 +49,6 @@ public class TooltipRenderer {
     public static int colonWidth;
 
     public static @Nullable State state;
-
-    private static long lastFrame = System.nanoTime();
-    private static @Nullable MainTarget framebuffer = null;
-    private static int fbWidth, fbHeight;
 
     public static void beginBuild(State state) {
         started = true;
@@ -209,70 +204,6 @@ public class TooltipRenderer {
 
         if (state == null || !state.render()) return;
 
-        var fps = state.getFps();
-
-        // TODO: Figure out why opacity not working properly
-        //noinspection ConstantValue
-        if (true) {
-            renderUncached(ctx, delta);
-            return;
-        }
-
-//        var nspf = 1_000_000_000f / fps;
-//        var now = System.nanoTime();
-//
-//        if (framebuffer == null || (now - lastFrame) >= nspf) {
-//            var window = client.getWindow();
-//
-//            if (framebuffer == null) {
-//                framebuffer = new MainTarget(window.getWidth(), window.getHeight());
-//                framebuffer.setClearColor(0f, 0f, 0f, 0f);
-//            }
-//
-//            if (window.getWidth() != fbWidth || window.getHeight() != fbHeight) {
-//                fbWidth = window.getWidth();
-//                fbHeight = window.getHeight();
-//                framebuffer.resize(fbWidth, fbHeight);
-//            }
-//
-//            client.getMainRenderTarget().unbindWrite();
-//            framebuffer.clear();
-//            framebuffer.bindWrite(true);
-//            renderUncached(ctx, delta);
-//            framebuffer.unbindWrite();
-//            client.getMainRenderTarget().bindWrite(true);
-//            lastFrame = now;
-//        }
-//
-//        RenderSystem.enableBlend();
-//        RenderSystem.defaultBlendFunc();
-//        RenderSystem.setShader(CoreShaders.POSITION_TEX);
-//        RenderSystem.setShaderTexture(0, framebuffer.getColorTextureId());
-//
-//        var w = client.getWindow().getGuiScaledWidth();
-//        var h = client.getWindow().getGuiScaledHeight();
-//
-//        var buffer = RenderSystem.renderThreadTesselator().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-//
-//        var pose = ctx.pose().last().pose();
-//        buffer.addVertex(pose, 0, h, 0).setUv(0f, 0f);
-//        buffer.addVertex(pose, w, h, 0).setUv(1f, 0f);
-//        buffer.addVertex(pose, w, 0, 0).setUv(1f, 1f);
-//        buffer.addVertex(pose, 0, 0, 0).setUv(0f, 1f);
-//
-//        BufferUploader.drawWithShader(buffer.buildOrThrow());
-//
-//        RenderSystem.disableBlend();
-    }
-
-    private static void renderUncached(GuiGraphics ctx, DeltaTracker delta) {
-        try (var ignored = ProfilerUtil.profile("wthit:render_uncached")) {
-            _renderUncached(ctx, delta);
-        }
-    }
-
-    private static void _renderUncached(GuiGraphics ctx, DeltaTracker delta) {
-        Objects.requireNonNull(state);
         var renderer = ComponentRenderer.get();
         var scale = state.getScale();
 
@@ -389,8 +320,6 @@ public class TooltipRenderer {
         boolean render();
 
         boolean fireEvent();
-
-        int getFps();
 
         float getScale();
 
