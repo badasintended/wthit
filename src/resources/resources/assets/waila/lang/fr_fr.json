@@ -193,11 +193,6 @@
   "config.waila.tts_desc"                                      : "Lire les noms des blocs et entités avec le synthétiseur vocal du système",
 
   "config.waila.overlay"                                       : "Overlay",
-
-  "config.waila.overlay_fps"                                   : "IPS de l'overlay",
-  "config.waila.overlay_fps_desc"                              : "Diminuer le nombre d'images par seconde (IPS) de la superposition peut améliorer le nombre d'IPS global du jeu\nRégler sur 0 pour débloquer",
-  "config.waila.overlay_fps.disabled_reason"                   : "Cette option est actuellement désactivée car elle provoquait un problème d'affichage",
-
   "config.waila.overlay_placement"                             : "Placement",
   "config.waila.overlay_anchor"                                : "Ancre",
   "config.waila.overlay_align"                                 : "Alignement",

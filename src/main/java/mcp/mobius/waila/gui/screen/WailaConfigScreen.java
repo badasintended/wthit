@@ -1,6 +1,6 @@
 package mcp.mobius.waila.gui.screen;
 
-import java.awt.*;
+import java.awt.Rectangle;
 import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
@@ -63,7 +63,6 @@ public class WailaConfigScreen extends TabbedConfigScreen {
 
     private InputValue<String> modNameFormatVal;
     private InputValue<String> blockNameFormatVal;
-    private InputValue<Integer> fpsVal;
 
     private ButtonEntry placementButton;
     private EnumValue<Align.X> xAnchorValue;
@@ -189,12 +188,6 @@ public class WailaConfigScreen extends TabbedConfigScreen {
                 Util.getPlatform().openFile(Waila.BLACKLIST_CONFIG.getPath().toFile()))));
 
         options.with(new CategoryEntry(Tl.Config.OVERLAY)
-            .with(fpsVal = Util.make(new InputValue<>(Tl.Config.OVERLAY_FPS,
-                    get().getOverlay().getFps(),
-                    defaultConfig.getOverlay().getFps(),
-                    val -> get().getOverlay().setFps(val),
-                    InputValue.POSITIVE_INTEGER),
-                it -> it.disable(Tl.Config.OverlayFps.DISABLED_REASON)))
             .with(placementButton = new ButtonEntry(Tl.Config.OVERLAY_PLACEMENT, 100, 20, w ->
                 minecraft.setScreen(new PlacementScreen())))
             .withHidden(xAnchorValue = new EnumValue<>(Tl.Config.OVERLAY_ANCHOR,
@@ -626,11 +619,6 @@ public class WailaConfigScreen extends TabbedConfigScreen {
         @Override
         public boolean fireEvent() {
             return false;
-        }
-
-        @Override
-        public int getFps() {
-            return fpsVal.getValue();
         }
 
         @Override
