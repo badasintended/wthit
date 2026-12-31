@@ -7,6 +7,7 @@ import mcp.mobius.waila.WailaClient;
 import mcp.mobius.waila.config.JsonConfig;
 import mcp.mobius.waila.config.PluginConfig;
 import mcp.mobius.waila.mixed.IMixinService;
+import mcp.mobius.waila.plugin.PluginLoader;
 import mcp.mobius.waila.registry.RegistryFilter;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.item.ToolMaterial;
@@ -32,8 +33,10 @@ public class MixinService implements IMixinService {
 
     @Override
     public void onLanguageReloaded() {
-        JsonConfig.reloadAllInstances();
-        PluginConfig.write();
+        if (PluginLoader.INSTANCE.initialized) {
+            JsonConfig.reloadAllInstances();
+            PluginConfig.write();
+        }
     }
 
 }
