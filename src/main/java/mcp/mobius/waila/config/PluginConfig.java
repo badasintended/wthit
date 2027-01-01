@@ -103,8 +103,10 @@ public enum PluginConfig implements IPluginConfig {
         LinkedHashMap::new);
 
     private static final Map<Identifier, ConfigEntry<Object>> CONFIGS = new LinkedHashMap<>();
+    private static volatile boolean loaded = false;
 
-    public static <T> void addConfig(ConfigEntry<T> entry) {
+    public static synchronized <T> void addConfig(ConfigEntry<T> entry) {
+        loaded = false;
         CONFIGS.put(entry.getId(), (ConfigEntry<@NonNull Object>) entry);
     }
 
@@ -148,27 +150,37 @@ public enum PluginConfig implements IPluginConfig {
         }
     }
 
-    public static void reload() {
+    public static synchronized void reload() {
+        if (CONFIGS.isEmpty()) return;
+
         if (!Files.exists(PATH) && !IO.migrateJson5(PATH)) {
-            write();
+            writeUnchecked();
         }
 
         var config = IO.read(PATH);
-        config.forEach((namespace, subMap) -> subMap.forEach((path, value) -> {
-            var entry = CONFIGS.get(Identifier.fromNamespaceAndPath(namespace, path));
-            if (entry != null) try {
-                entry.setLocalValue(entry.getType().parser.apply(value, entry.getDefaultValue()));
-            } catch (Throwable throwable) {
-                entry.setLocalValue(entry.getDefaultValue());
-                LOG.error("Failed to parse config value for {}: {}, defaulting.", entry.getId(), throwable);
-            }
-        }));
+        if (config != null) {
+            config.forEach((namespace, subMap) -> subMap.forEach((path, value) -> {
+                var entry = CONFIGS.get(Identifier.fromNamespaceAndPath(namespace, path));
+                if (entry != null) try {
+                    entry.setLocalValue(entry.getType().parser.apply(value, entry.getDefaultValue()));
+                } catch (Throwable throwable) {
+                    entry.setLocalValue(entry.getDefaultValue());
+                    LOG.error("Failed to parse config value for {}: {}, defaulting.", entry.getId(), throwable);
+                }
+            }));
+        }
 
-        write();
+        loaded = true;
+        writeUnchecked();
         LOG.info("Plugin config reloaded");
     }
 
-    public static void write() {
+    public static synchronized void write() {
+        if (!loaded || CONFIGS.isEmpty()) return;
+        writeUnchecked();
+    }
+
+    private static void writeUnchecked() {
         var config = new LinkedHashMap<String, Map<String, JsonElement>>();
         for (var entry : CONFIGS.values()) {
             if (entry.isAlias()) continue;

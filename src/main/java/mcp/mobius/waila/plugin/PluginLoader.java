@@ -153,6 +153,7 @@ public abstract class PluginLoader {
     }
 
     public final void loadPlugins() {
+        initialized = false;
         Registrar.destroy();
 
         if (!gathered) {
